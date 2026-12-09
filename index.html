@@ -3,46 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Altair — Agence digitale en Algérie | Sites web, agents IA, design</title>
-  <meta name="description" content="Altair crée des sites web, des agents IA et des identités de marque pour faire grandir votre entreprise sur internet. Agence digitale basée en Algérie.">
-  <meta name="theme-color" content="#0B0B12">
-  <meta name="color-scheme" content="dark">
+  <title>Altair · Agence digitale : sites web, applications, design, chatbots</title>
+  <meta name="description" content="Altair fait briller votre entreprise, votre projet ou votre événement : sites web, applications mobiles, design, chatbots et automatisation, livrés en moins d’une semaine.">
+  <meta name="theme-color" content="#EEEBF5">
 
-  <!-- Open Graph / partage -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Altair">
-  <meta property="og:title" content="Altair — Agence digitale en Algérie | Sites web, agents IA, design">
-  <meta property="og:description" content="Altair crée des sites web, des agents IA et des identités de marque pour faire grandir votre entreprise sur internet. Agence digitale basée en Algérie.">
-  <meta property="og:image" content="assets/og-square.png">
-  <meta property="og:image:width" content="1080">
-  <meta property="og:image:height" content="1080">
-  <meta property="og:image:alt" content="Étoile Altair, violette et blanche, sur fond sombre">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:title" content="Altair · Faites briller votre entreprise.">
+  <meta property="og:description" content="Sites web, applications, design, chatbots et automatisation.">
+  <meta property="og:image" content="https://altairsite.vercel.app/assets/img/og-altair.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://altairsite.vercel.app/">
 
-  <!-- Logo Altair dans l'onglet du navigateur, les favoris, l'écran d'accueil et Google -->
-  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <meta name="application-name" content="Altair">
-  <meta name="apple-mobile-web-app-title" content="Altair">
-
-  <!-- Police Sora (Google Fonts, auto-hébergée et allégée : latin + français, graisses 400 à 700) -->
-  <link rel="preload" href="assets/fonts/sora-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Sora-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-
-  <!-- Active les animations d'intro seulement si l'utilisateur les accepte -->
-  <script>
-    (function (d) {
-      d.classList.add('js');
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
-    })(document.documentElement);
-  </script>
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="assets/vendor/DrawSVGPlugin.min.js" defer></script>
-  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script>document.documentElement.classList.add('js');</script>
   <script src="main.js" defer></script>
 
   <script type="application/ld+json">
@@ -50,325 +30,430 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Altair",
-    "description": "Agence digitale en Algérie : sites web, agents IA et design.",
-    "email": "altair_agency_dz@gmail.com",
+    "description": "Agence digitale : développement web et mobile, design, chatbots et automatisation.",
+    "email": "altairagencyy@gmail.com",
     "telephone": "+213776700620",
-    "areaServed": "DZ",
     "address": { "@type": "PostalAddress", "addressCountry": "DZ" },
     "sameAs": ["https://instagram.com/altair.agency.dz"]
   }
   </script>
 </head>
 <body>
-  <!-- Sprite d'icônes (réutilisées via <use>) -->
+  <!-- Icônes (une seule famille, trait 1,8) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="i-star" viewBox="-60 -60 120 120">
-        <path d="M0,-55 C-7,-7 -7,-7 -55,0 C-7,7 -7,7 0,55 Z" fill="#7C3AED"/>
-        <path d="M0,-55 C7,-7 7,-7 55,0 C7,7 7,7 0,55 Z" fill="#FFFFFF"/>
-        <path d="M40,-50 L42,-42 L50,-40 L42,-38 L40,-30 L38,-38 L30,-40 L38,-42 Z" fill="#FFFFFF"/>
-      </symbol>
-      <symbol id="i-star-plain" viewBox="-60 -60 120 120">
-        <path d="M0,-55 C-7,-7 -7,-7 -55,0 C-7,7 -7,7 0,55 Z" fill="#7C3AED"/>
-        <path d="M0,-55 C7,-7 7,-7 55,0 C7,7 7,7 0,55 Z" fill="#FFFFFF"/>
-      </symbol>
-      <symbol id="i-arrow" viewBox="0 0 40 24">
-        <path d="M2 12 H36 M26 2 L36 12 L26 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 L12 13 L20.5 6.5"/></g>
-      </symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24">
-        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5 H9 L10.5 8 L8 9.5 C9 12 12 15 14.5 16 L16 13.5 L20.5 15 V19 C20.5 19.8 19.8 20.5 19 20.5 C10.4 20.5 3.5 13.6 3.5 5 C3.5 4.2 4.2 3.5 5 3.5 Z"/>
-      </symbol>
-      <symbol id="i-instagram" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></g>
-      </symbol>
-      <symbol id="i-whatsapp" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2.5 21.5Z"/><path d="M9 9.5c0 2.8 2.7 5.5 5.5 5.5l1-1.6-1.9-.9-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-.9-1.9L9 9.5Z"/></g>
-      </symbol>
-      <symbol id="i-chevron" viewBox="0 0 24 24">
-        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5 L16 12 L9 19"/>
-      </symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2.5 21.5Z"/><path d="M9 9.5c0 2.8 2.7 5.5 5.5 5.5l1-1.6-1.9-.9-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-.9-1.9L9 9.5Z"/></g></symbol>
+      <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></g></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h4L10.5 8 8 9.5c1 2.5 4 5.5 6.5 6.5l1.5-2.5 4.5 1.5v4c0 .8-.7 1.5-1.5 1.5C10.4 20.5 3.5 13.6 3.5 5c0-.8.7-1.5 1.5-1.5Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 8 12 13l9.5-5Z"/><path d="m2.5 12 9.5 5 9.5-5"/><path d="m2.5 16 9.5 5 9.5-5"/></g></symbol>
+      <symbol id="i-mobile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></g></symbol>
+      <symbol id="i-ask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4Z"/><path d="M10 9a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2"/><path d="M12 14h.01"/></g></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></g></symbol>
+      <symbol id="g-wa" viewBox="0 0 24 24"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6z" fill="#fff"/><path d="M8.6 7.2c-.3 0-.7.1-1 .5-.3.4-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.5z" fill="#7C3AED"/></symbol>
+      <symbol id="g-call" viewBox="0 0 24 24"><path d="M6.6 3.5c.5-.4 1.2-.3 1.6.2l2 2.7c.3.5.3 1.1-.1 1.5l-1.2 1.2c.9 1.9 2.5 3.6 4.5 4.6l1.2-1.2c.4-.4 1-.5 1.5-.2l2.7 1.9c.5.4.7 1.1.3 1.7l-1.1 1.7c-.6.9-1.7 1.4-2.8 1.1C9.8 18 5.9 14.1 4.6 8.7c-.3-1.1.2-2.2 1.1-2.8z" fill="#fff"/></symbol>
+      <symbol id="g-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></symbol>
+      <symbol id="g-mail" viewBox="0 0 24 24"><path d="M3 7.5v10.2c0 .7.6 1.3 1.3 1.3h3V10.6z" fill="#4285F4"/><path d="M21 7.5v10.2c0 .7-.6 1.3-1.3 1.3h-3V10.6z" fill="#34A853"/><path d="M3 7.5 12 14l9-6.5V6.4c0-1.1-1.3-1.8-2.2-1.1L12 10.2 5.2 5.3C4.3 4.6 3 5.3 3 6.4z" fill="#EA4335"/><path d="M16.7 8.1V19h3c.7 0 1.3-.6 1.3-1.3V7.5z" fill="#34A853" opacity="0"/><path d="M21 6.4v1.1l-4.3 3.1V7.3l2.1-1.6c.9-.7 2.2 0 2.2 1.1z" fill="#FBBC04"/><path d="M3 6.4v1.1l4.3 3.1V7.3L5.2 5.7C4.3 5 3 5.3 3 6.4z" fill="#C5221F"/></symbol>
+      <symbol id="i-launch" viewBox="-60 -60 120 120"><path d="M0,-55 C-6,-14 -14,-6 -55,0 C-14,6 -6,14 0,55 Z" fill="currentColor" opacity="0.55"/><path d="M0,-55 C6,-14 14,-6 55,0 C14,6 6,14 0,55 Z" fill="currentColor"/></symbol>
+      <symbol id="envol" viewBox="-115 -16 175 32"><path d="M0,-14 C-14,-2.5 -14,-2.5 -110,0 C-14,2.5 -14,2.5 0,14 Z" fill="#7C3AED"/><path d="M0,-14 C9,-2.5 9,-2.5 56,0 C9,2.5 9,2.5 0,14 Z" style="fill: var(--envol-head, #0B0B12)"/></symbol>
     </defs>
   </svg>
 
   <a class="skip-link" href="#main">Aller au contenu</a>
 
-  <!-- ============ EN-TÊTE ============ -->
-  <header class="site-header" id="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="#accueil" data-scroll>
-        <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>
-        <span class="brand__name">Altair</span>
+  <header class="header" id="header">
+    <div class="wrap header__inner">
+      <a class="header__logo" href="#accueil" aria-label="Altair, retour en haut">
+        <img class="logo-light" src="assets/logo/altair-logo-horizontal-clair.svg" alt="Altair" width="132" height="36"><img class="logo-dark" src="assets/logo/altair-logo-horizontal-sombre.svg" alt="" width="132" height="36">
       </a>
-
-      <nav class="site-nav" aria-label="Navigation principale">
-        <a class="site-nav__link" href="#a-propos" data-scroll data-nav="a-propos">À propos</a>
-        <a class="site-nav__link" href="#services" data-scroll data-nav="services">Services</a>
-        <a class="btn btn--primary btn--sm" href="#contact" data-scroll data-magnetic>
-          <span class="btn__label">Démarrer un projet</span>
-        </a>
-      </nav>
-
-      <button class="icon-btn menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7 H20"/><path d="M4 12 H20"/><path d="M10 17 H20"/></svg>
-      </button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
     </div>
-    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- ============ MENU MOBILE (plein écran) ============ -->
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-    <div class="mobile-menu__header">
-      <a class="brand" href="#accueil" data-scroll>
-        <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>
-        <span class="brand__name">Altair</span>
-      </a>
-      <button class="icon-btn icon-btn--strong menu-close" type="button" aria-label="Fermer le menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6 L18 18"/><path d="M18 6 L6 18"/></svg>
-      </button>
-    </div>
-
-    <nav class="mobile-menu__nav" aria-label="Menu principal">
-      <a class="mobile-menu__link" href="#accueil" data-scroll><span>Accueil</span><svg aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></a>
-      <a class="mobile-menu__link" href="#a-propos" data-scroll><span>À propos</span><svg aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></a>
-      <a class="mobile-menu__link" href="#services" data-scroll><span>Services</span><svg aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></a>
-      <a class="mobile-menu__link" href="#contact" data-scroll><span>Contact</span><svg aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></a>
-    </nav>
-
-    <div class="mobile-menu__footer">
-      <a class="btn btn--primary btn--xl btn--block" href="#contact" data-scroll>
-        <span class="btn__label">Lancer votre projet</span>
-        <svg class="btn__arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
-      </a>
-      <div class="mobile-menu__social">
-        <a class="round-btn" href="tel:+213776700620" aria-label="Appeler Altair"><svg aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></a>
-        <a class="round-btn" href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer" aria-label="Écrire à Altair sur WhatsApp (nouvel onglet)"><svg aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
-        <a class="round-btn" href="mailto:altair_agency_dz@gmail.com" aria-label="Envoyer un e-mail à Altair"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a>
-        <a class="round-btn" href="https://instagram.com/altair.agency.dz" target="_blank" rel="noopener noreferrer" aria-label="Altair sur Instagram (nouvel onglet)"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></a>
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="wrap menu__inner">
+      <nav class="menu__nav" aria-label="Navigation principale">
+        <a href="#a-propos"><small>01</small><span>À propos</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#videos"><small>02</small><span>Vidéos</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#services"><small>03</small><span>Services</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#points-forts"><small>04</small><span>Pourquoi nous</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#process"><small>05</small><span>Process</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#contact"><small>06</small><span>Contact</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+      <div class="menu__foot">
+        <a href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+        <a href="https://instagram.com/altair.agency.dz" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+        <a href="mailto:altairagencyy@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Gmail</a>
       </div>
     </div>
   </div>
 
-  <main id="main" tabindex="-1">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="accueil" aria-labelledby="hero-title" tabindex="-1">
-      <canvas class="hero__sky" aria-hidden="true"></canvas>
-
-      <div class="container hero__inner">
-        <div class="hero__content">
-          <p class="eyebrow hero__eyebrow">Agence digitale · Algérie</p>
-
-          <h1 class="hero__title" id="hero-title">
-            <span class="w"><span style="--i:0">Faites</span></span>
-            <span class="w"><span style="--i:1">briller</span></span><br>
-            <span class="w"><span style="--i:2">votre</span></span>
-            <span class="w"><span style="--i:3">entreprise.</span></span>
+  <main id="main">
+    <!-- 1. ACCUEIL -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="wrap hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow in" style="--d:0">Agence digitale</p>
+          <h1 class="hero__title" id="hero-title" aria-label="Faites briller votre entreprise, votre projet, votre événement.">
+            <span class="line" aria-hidden="true"><span style="--d:1">Faites briller</span></span>
+            <span class="line" aria-hidden="true"><span style="--d:2">votre</span></span>
+            <span class="line rotator" aria-hidden="true"><span class="rotator__track" style="--d:3"><span class="rotator__word is-on">entreprise.</span><span class="rotator__word">projet.</span><span class="rotator__word">événement.</span></span></span>
           </h1>
-
-          <p class="hero__lead">Nous créons des sites web, des agents IA et des identités de marque qui font grandir votre entreprise sur internet.</p>
-
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="#contact" data-scroll data-magnetic>
-              <span class="btn__label">Lancer votre projet</span>
-              <svg class="btn__arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
-            </a>
-            <a class="btn btn--ghost btn--lg" href="#services" data-scroll>
-              <span class="btn__label">Voir nos services</span>
-            </a>
+          <p class="hero__lead in" style="--d:4">Sites web, applications, design et chatbots, livrés en moins d’une semaine par une seule équipe.</p>
+          <div class="hero__actions in" style="--d:5">
+            <a class="btn btn--violet" href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Écrivez-nous sur WhatsApp</a>
+            <a class="btn btn--line" href="#a-propos">Découvrir Altair</a>
           </div>
         </div>
 
-        <div class="hero__art" aria-hidden="true">
-          <div class="hero__glow"></div>
-          <div class="hero__star-scroll">
-            <div class="hero__star-float">
-              <svg class="hero__star" viewBox="-70 -70 140 140" focusable="false">
-                <path class="hero__star-left" d="M0,-55 C-7,-7 -7,-7 -55,0 C-7,7 -7,7 0,55 Z" fill="#7C3AED"/>
-                <path class="hero__star-right" d="M0,-55 C7,-7 7,-7 55,0 C7,7 7,7 0,55 Z" fill="#FFFFFF"/>
-                <path class="hero__sparkle" d="M40,-50 L42,-42 L50,-40 L42,-38 L40,-30 L38,-38 L30,-40 L38,-42 Z" fill="#FFFFFF"/>
-              </svg>
+        <div class="sky" aria-hidden="true">
+          <svg class="sky__svg" viewBox="-300 -300 600 600" focusable="false">
+            <g class="formation">
+              <use href="#envol" x="-115" y="-16" width="175" height="32" transform="translate(-40 -150) scale(0.55)"/>
+              <use href="#envol" x="-115" y="-16" width="175" height="32" transform="translate(-95 -170) scale(0.42)"/>
+              <use href="#envol" x="-115" y="-16" width="175" height="32" transform="translate(-90 -125) scale(0.38)"/>
+            </g>
+            <g class="flight">
+              <g class="flight__trail">
+                <use href="#envol" x="-115" y="-16" width="175" height="32" transform="translate(-170 40) rotate(-10) scale(1.1)"/>
+                <use href="#envol" x="-115" y="-16" width="175" height="32" transform="translate(-200 -20) rotate(-10) scale(0.8)"/>
+                <use href="#envol" x="-115" y="-16" width="175" height="32" transform="translate(-230 90) rotate(-10) scale(0.65)"/>
+              </g>
+            </g>
+          </svg>
+          <div class="orb"><div class="orb__float"><div class="orb__tilt"><div class="orb__spin">
+            <svg class="orb__layer" style="--k:10" viewBox="-300 -300 600 600" focusable="false"><path class="star__left" d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#4C1D95"/><path class="star__right" d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#24223A"/></svg>
+            <svg class="orb__layer" style="--k:9" viewBox="-300 -300 600 600" focusable="false"><path class="star__left" d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#4C1D95"/><path class="star__right" d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#24223A"/></svg>
+            <svg class="orb__layer" style="--k:8" viewBox="-300 -300 600 600" focusable="false"><path class="star__left" d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#4C1D95"/><path class="star__right" d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#24223A"/></svg>
+            <svg class="orb__layer" style="--k:7" viewBox="-300 -300 600 600" focusable="false"><path class="star__left" d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#4C1D95"/><path class="star__right" d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#24223A"/></svg>
+            <svg class="orb__layer" style="--k:6" viewBox="-300 -300 600 600" focusable="false"><path class="star__left" d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#4C1D95"/><path class="star__right" d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#24223A"/></svg>
+            <svg class="orb__layer" style="--k:5" viewBox="-300 -300 600 600" focusable="false"><path class="star__left" d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#4C1D95"/><path class="star__right" d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#24223A"/></svg>
+            <svg class="orb__layer" style="--k:4" viewBox="-300 -300 600 600" focusable="false"><path class="star__left" d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#4C1D95"/><path class="star__right" d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#24223A"/></svg>
+            <svg class="orb__layer" style="--k:3" viewBox="-300 -300 600 600" focusable="false"><path class="star__left" d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#4C1D95"/><path class="star__right" d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#24223A"/></svg>
+            <svg class="orb__layer" style="--k:2" viewBox="-300 -300 600 600" focusable="false"><path class="star__left" d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#4C1D95"/><path class="star__right" d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#24223A"/></svg>
+            <svg class="orb__layer" style="--k:1" viewBox="-300 -300 600 600" focusable="false"><path class="star__left" d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#4C1D95"/><path class="star__right" d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#24223A"/></svg>
+            <svg class="orb__face" viewBox="-300 -300 600 600" focusable="false">
+              <g class="star__left">
+                <path d="M0,-200 C-22,-51 -51,-22 -200,0 C-51,22 -22,51 0,200 Z" fill="#6D28D9"/>
+                <path d="M0,0 L0,-200 C-11,-125.5 -23.75,-81 -52.4,-52.4 Z" fill="#9061F9"/>
+                <path d="M0,0 L-52.4,-52.4 C-81,-23.75 -125.5,-11 -200,0 Z" fill="#7C3AED"/>
+                <path d="M0,0 L-200,0 C-125.5,11 -81,23.75 -52.4,52.4 Z" fill="#6D28D9"/>
+                <path d="M0,0 L-52.4,52.4 C-23.75,81 -11,125.5 0,200 Z" fill="#5B21B6"/>
+              </g>
+              <g class="star__right">
+                <path d="M0,-200 C22,-51 51,-22 200,0 C51,22 22,51 0,200 Z" fill="#0B0B12"/>
+                <path d="M0,0 L0,-200 C11,-125.5 23.75,-81 52.4,-52.4 Z" fill="#2B2940"/>
+                <path d="M0,0 L52.4,-52.4 C81,-23.75 125.5,-11 200,0 Z" fill="#1B1A28"/>
+                <path d="M0,0 L200,0 C125.5,11 81,23.75 52.4,52.4 Z" fill="#0B0B12"/>
+                <path d="M0,0 L52.4,52.4 C23.75,81 11,125.5 0,200 Z" fill="#14131E"/>
+              </g>
+            </svg>
+            <svg class="orb__mini" viewBox="-300 -300 600 600" focusable="false">
+              <g class="star__mini">
+                <path d="M146,-190 C141,-157 135,-151 102,-146 C135,-141 141,-135 146,-102 Z" fill="#9061F9"/>
+                <path d="M146,-190 C151,-157 157,-151 190,-146 C157,-141 151,-135 146,-102 Z" fill="#6D28D9"/>
+              </g>
+            </svg>
+          </div></div></div></div>
+          <div class="sky__shadow"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2. À PROPOS -->
+    <section class="about" id="a-propos" aria-labelledby="about-title">
+      <div class="about__panel">
+
+        <div class="wrap about__inner">
+          <div class="about__text">
+            <p class="eyebrow">À propos</p>
+            <h2 class="title reveal" id="about-title">L’aigle en <em>vol.</em></h2>
+            <p class="about__lead">Altair veut dire «&nbsp;l’aigle en vol&nbsp;». C’est l’étoile la plus brillante de sa constellation.</p>
+            <p>Notre but&nbsp;: faire briller votre entreprise, votre projet, votre événement.</p>
+            <div class="halves">
+              <div class="halves__item"><span class="halves__dot halves__dot--violet"></span><div><h3>Création</h3><p>Design, image, récit.</p></div></div>
+              <div class="halves__item"><span class="halves__dot halves__dot--blanc"></span><div><h3>Technique</h3><p>Code, applications, IA.</p></div></div>
             </div>
           </div>
+
+          <figure class="reel reveal">
+            <video class="reel__video" id="about-video" src="assets/video/altair-services.mp4" poster="assets/img/altair-services-poster.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation de l’équipe Altair"></video>
+            <figcaption class="reel__bar">
+              <span>L’équipe Altair</span>
+              <button class="sound-btn" type="button" data-sound="about-video" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/></svg>
+                <span class="sound-btn__label">Activer le son</span>
+              </button>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ============ À PROPOS ============ -->
-    <section class="section section--alt" id="a-propos" aria-labelledby="about-title" tabindex="-1">
-      <div class="container about">
-        <div class="about__head">
-          <p class="eyebrow" data-reveal="eyebrow">À propos</p>
-          <h2 class="section-title" id="about-title" data-split>Le nom d’une des étoiles les plus brillantes du ciel.</h2>
+    <!-- 3. NOS VIDÉOS -->
+    <section class="videos" id="videos" aria-label="Vidéos">
+      <div class="wrap">
+        <div class="flow" id="flow" role="region" aria-roledescription="carrousel" aria-label="Vidéos d’Altair" tabindex="0">
+          <div class="flow__track">
+            <article class="flow__item" data-title="We don’t just code" data-type="Reel"><video src="assets/video/video-we-dont-just-code.mp4" poster="assets/img/video-we-dont-just-code.jpg" muted playsinline preload="metadata" aria-label="Reel We don’t just code"></video></article>
+            <article class="flow__item" data-title="L’étoile Altair" data-type="Vidéo avec voix"><video src="assets/video/video-etoile.mp4" poster="assets/img/video-etoile.jpg" muted playsinline preload="metadata" aria-label="Vidéo L’étoile Altair"></video></article>
+            <article class="flow__item" data-title="We don’t just design" data-type="Reel"><video src="assets/video/video-we-dont-just-design.mp4" poster="assets/img/video-we-dont-just-design.jpg" muted playsinline preload="metadata" aria-label="Reel We don’t just design"></video></article>
+            <article class="flow__item" data-title="A new beginning" data-type="Vidéo de lancement"><video src="assets/video/video-a-new-beginning.mp4" poster="assets/img/video-a-new-beginning.jpg" muted playsinline preload="metadata" aria-label="Vidéo A new beginning"></video></article>
+          </div>
         </div>
 
-        <div class="about__body" data-reveal="stack">
-          <p>Altair est une étoile qui brille fort dans le ciel. C’est ce que nous voulons pour chaque client&nbsp;: qu’il brille et se fasse remarquer.</p>
-          <p>Nous sommes une agence digitale basée en Algérie. Nous réunissons design, développement web et intelligence artificielle, pour que votre entreprise trouve tout ce dont elle a besoin en ligne, auprès d’une seule équipe.</p>
+        <div class="flow__info">
+          <button class="round-btn" type="button" data-flow="prev" aria-label="Vidéo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="flow__caption" aria-live="polite">
+            <p class="flow__type" id="flow-type">Motion design</p>
+            <h3 class="flow__title" id="flow-title">On crée</h3>
+            <div class="flow__progress" aria-hidden="true"><span id="flow-progress"></span></div>
+          </div>
+          <button class="round-btn" type="button" data-flow="next" aria-label="Vidéo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="flow__tools">
+          <button class="sound-btn sound-btn--line" type="button" data-sound="flow" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/></svg>
+            <span class="sound-btn__label">Activer le son</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2 class="title reveal" id="services-title">Ce que nous <em>faisons.</em></h2>
+          </div>
+          <p class="head__text">Trois métiers, une seule équipe. Prenez un service ou confiez-nous tout.</p>
         </div>
 
-        <ul class="about__cards" role="list" data-reveal="cards">
-          <li class="card about-card" data-glow>
-            <h3 class="about-card__title">Une équipe, tout en ligne</h3>
-            <p class="about-card__text">Site web, outils IA et identité de marque conçus ensemble, pour qu’ils fonctionnent ensemble.</p>
+        <ol class="stack" role="list">
+          <li class="stack__item">
+            <article class="card card--white">
+              <div class="card__body">
+                <p class="card__num">01</p>
+                <h3 class="card__title">Développement web et mobile</h3>
+                <p class="card__text">Sites vitrines, boutiques en ligne et applications mobiles. Rapides, simples à modifier et parfaits sur téléphone.</p>
+                <ul class="tags" role="list"><li>Site vitrine</li><li>E-commerce</li><li>Application mobile</li><li>Landing page</li></ul>
+              </div>
+              <div class="card__media art art--dev art--video" aria-hidden="true">
+                <img class="art__video" src="assets/img/service-web.jpg" alt="" width="1200" height="900" loading="lazy">
+                <div class="phone">
+                  <div class="phone__notch"></div>
+                  <div class="sk sk--hero"></div>
+                  <div class="sk sk--line"></div>
+                  <div class="sk sk--line sk--short"></div>
+                  <div class="sk sk--btn"></div>
+                  <div class="phone__tabs"><span></span><span></span><span></span></div>
+                </div>
+                <span class="code-chip"><svg class="ico" aria-hidden="true"><use href="#i-mobile"/></svg>Ordinateur · Téléphone</span>
+              </div>
+            </article>
           </li>
-          <li class="card about-card" data-glow>
-            <h3 class="about-card__title">Moderne par nature</h3>
-            <p class="about-card__text">Nous utilisons les outils et les standards de design actuels, pour que votre entreprise soit à la hauteur d’aujourd’hui.</p>
+          <li class="stack__item">
+            <article class="card card--violet">
+              <div class="card__body">
+                <p class="card__num">02</p>
+                <h3 class="card__title">Design</h3>
+                <p class="card__text">Logo, charte graphique, posts et reels pour vos réseaux, dans une identité qu’on reconnaît au premier coup d’œil.</p>
+                <ul class="tags" role="list"><li>Logo</li><li>Charte graphique</li><li>Réseaux sociaux</li><li>Motion design</li></ul>
+              </div>
+              <div class="card__media art art--design art--video" aria-hidden="true">
+                <img class="art__video" src="assets/img/service-design.jpg" alt="" width="1200" height="900" loading="lazy">
+                <div class="tile tile--type"><b>Aa</b><span>Typographie</span></div>
+                <div class="tile tile--colors"><i style="background:#0B0B12"></i><i style="background:#7C3AED"></i><i style="background:#C4B5FD"></i><i style="background:#EEEBF5"></i></div>
+                <span class="code-chip"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Identité visuelle</span>
+              </div>
+            </article>
           </li>
-          <li class="card about-card" data-glow>
-            <h3 class="about-card__title">Proche de vous</h3>
-            <p class="about-card__text">Une équipe locale en Algérie, qui parle votre langue et répond à vos messages.</p>
+          <li class="stack__item">
+            <article class="card card--dark">
+              <div class="card__body">
+                <p class="card__num">03</p>
+                <h3 class="card__title">Chatbots et automatisation</h3>
+                <p class="card__text">Un assistant qui répond à vos clients à toute heure, et les tâches répétitives qui se font toutes seules.</p>
+                <ul class="tags" role="list"><li>Chatbot WhatsApp</li><li>Agent IA</li><li>Automatisation</li></ul>
+              </div>
+              <div class="card__media art art--bot" aria-hidden="true">
+                <div class="chat">
+                  <div class="chat__head"><span class="chat__avatar"><svg viewBox="-60 -60 120 120"><path d="M0,-55 C-6,-14 -14,-6 -55,0 C-14,6 -6,14 0,55 Z" fill="#7C3AED"/><path d="M0,-55 C6,-14 14,-6 55,0 C14,6 6,14 0,55 Z" fill="#FFFFFF"/></svg></span><div><b>Assistant de votre boutique</b><small>en ligne</small></div></div>
+                  <p class="chat__label">Exemple de conversation</p>
+                  <p class="chat__msg chat__msg--in">Bonjour, vous livrez à Oran&nbsp;?</p>
+                  <p class="chat__msg chat__msg--out">Bonjour&nbsp;! Oui, en 48&nbsp;h. Je vous envoie le catalogue&nbsp;?</p>
+                  <p class="chat__msg chat__msg--in">Oui, merci.</p>
+                  <p class="chat__msg chat__msg--out chat__typing"><span></span><span></span><span></span></p>
+                </div>
+                <ol class="auto" role="list"><li>Message reçu</li><li>Réponse automatique</li><li>Commande notée</li></ol>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. RÉALISATIONS (à venir) -->
+    <section class="work" id="realisations" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="eyebrow">Réalisations</p>
+            <h2 class="title reveal" id="work-title">Bientôt <em>ici.</em></h2>
+          </div>
+          <p class="head__text">Nos premiers projets clients arrivent très vite. Le vôtre peut être le premier à apparaître ici.</p>
+        </div>
+        <ul class="slots" role="list">
+          <li class="slot"><span class="slot__num">01</span><span class="slot__label">Projet à venir</span></li>
+          <li class="slot"><span class="slot__num">02</span><span class="slot__label">Projet à venir</span></li>
+          <li class="slot slot--cta">
+            <p>Et si c’était le vôtre&nbsp;?</p>
+            <a class="btn btn--violet" href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Lancer mon projet</a>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ============ SERVICES ============ -->
-    <section class="section section--services" id="services" aria-labelledby="services-title" tabindex="-1">
-      <div class="container services">
-        <div class="services__head">
-          <p class="eyebrow" data-reveal="eyebrow">Nos services</p>
-          <h2 class="section-title" id="services-title" data-split>Trois façons de vous faire grandir.</h2>
+    <!-- 6. POINTS FORTS -->
+    <section class="perks" id="points-forts" aria-labelledby="perks-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="eyebrow">Chez Altair</p>
+            <h2 class="title reveal" id="perks-title">Pourquoi nous <em>choisir.</em></h2>
+          </div>
         </div>
-
-        <ul class="services__grid" role="list" data-reveal="services">
-          <li class="services__item">
-            <article class="card service-card" data-glow data-tilt>
-              <div class="service-card__head">
-                <div class="icon-tile" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M2.5 8 H21.5"/><path d="M9.5 11.5 L7.5 13.5 L9.5 15.5"/><path d="M14.5 11.5 L16.5 13.5 L14.5 15.5"/><path d="M8 21 H16"/></svg>
-                </div>
-                <h3 class="service-card__title">Sites web</h3>
-              </div>
-              <p class="service-card__text">Des sites modernes et rapides, faits pour votre marque&nbsp;: landing pages, sites vitrines et boutiques en ligne, parfaits sur tous les écrans.</p>
+        <div class="perks__grid">
+          <article class="perk perk--big">
+            <p class="perk__big">&lt; 7 <span>jours</span></p>
+            <h3>Votre projet livré en moins d’une semaine.</h3>
+            <ol class="week" role="list" aria-label="Une semaine, du premier message à la mise en ligne">
+              <li>J1</li><li>J2</li><li>J3</li><li>J4</li><li>J5</li><li>J6</li><li class="week__live">En ligne</li>
+            </ol>
+          </article>
+          <div class="perks__row">
+            <article class="perk">
+              <svg class="perk__ico" aria-hidden="true"><use href="#i-layers"/></svg>
+              <h3>Une seule équipe</h3>
+              <p>Design, code et IA au même endroit&nbsp;: un seul interlocuteur du début à la fin.</p>
             </article>
-          </li>
-          <li class="services__item">
-            <article class="card service-card" data-glow data-tilt>
-              <div class="service-card__head">
-                <div class="icon-tile" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8 V4.5"/><circle cx="12" cy="3.5" r="1"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/><path d="M2 13 V16"/><path d="M22 13 V16"/></svg>
-                </div>
-                <h3 class="service-card__title">Agents IA</h3>
-              </div>
-              <p class="service-card__text">Des assistants intelligents qui répondent à vos clients, gèrent les tâches répétitives et font gagner du temps à votre équipe.</p>
+            <article class="perk">
+              <svg class="perk__ico" aria-hidden="true"><use href="#i-wa"/></svg>
+              <h3>Tout sur WhatsApp</h3>
+              <p>Vous posez vos questions et vous validez chaque étape, sans rendez-vous compliqué.</p>
             </article>
-          </li>
-          <li class="services__item">
-            <article class="card service-card" data-glow data-tilt>
-              <div class="service-card__head">
-                <div class="icon-tile" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L19 10 L15 20 H9 L5 10 Z"/><circle cx="12" cy="11.5" r="1.8"/><path d="M12 3 V9.7"/><path d="M8 22 H16"/></svg>
-                </div>
-                <h3 class="service-card__title">Design</h3>
-              </div>
-              <p class="service-card__text">Logos, identité de marque et visuels pour les réseaux sociaux, pour une entreprise reconnaissable qui se démarque.</p>
+            <article class="perk">
+              <svg class="perk__ico" aria-hidden="true"><use href="#i-mobile"/></svg>
+              <h3>Pensé pour le téléphone</h3>
+              <p>Vos clients sont sur leur téléphone&nbsp;: tout ce que nous faisons y est parfait.</p>
             </article>
-          </li>
-        </ul>
+  <article class="perk perk--voice">
+              <div class="voice" aria-hidden="true">
+                <span class="voice__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+                <span class="voice__wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="voice__time">0:12</span>
+              </div>
+              <h3>Une idée floue suffit</h3>
+              <p>Pas besoin de cahier des charges&nbsp;: un vocal, quelques photos, et on en fait un projet.</p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section section--alt" id="contact" aria-labelledby="contact-title" tabindex="-1">
-      <div class="container contact">
-        <div class="contact__intro" data-reveal="stack">
-          <p class="eyebrow">Contactez-nous</p>
-          <h2 class="section-title" id="contact-title" data-split>Prêt à briller&nbsp;?</h2>
-          <p class="contact__lead">Parlez-nous de votre projet, nous vous recontacterons pour discuter des prochaines étapes.</p>
+    <!-- 7. PROCESS -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="eyebrow">Process</p>
+            <h2 class="title reveal" id="process-title">Comment ça se <em>passe.</em></h2>
+          </div>
+          <p class="head__text">Du premier message à la mise en ligne, en moins d’une semaine.</p>
+        </div>
+        <ol class="road" id="road" role="list">
+          <li class="road__line" aria-hidden="true"><span id="road-fill"></span></li>
+          <li class="road__step">
+            <span class="road__dot"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
+            <p class="road__num">Étape 1</p>
+            <h3>Vous nous écrivez sur WhatsApp</h3>
+            <p>Un message suffit&nbsp;: dites-nous qui vous êtes et ce dont vous avez besoin.</p>
+          </li>
+          <li class="road__step">
+            <span class="road__dot"><svg aria-hidden="true"><use href="#i-ask"/></svg></span>
+            <p class="road__num">Étape 2</p>
+            <h3>On apprend à vous connaître</h3>
+            <p>Nous vous posons quelques questions sur votre activité, vos clients et ce que vous voulez.</p>
+          </li>
+          <li class="road__step">
+            <span class="road__dot"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
+            <p class="road__num">Étape 3</p>
+            <h3>On se met au travail</h3>
+            <p>Design, code ou vidéo&nbsp;: vous suivez l’avancement et vous validez sur WhatsApp.</p>
+          </li>
+          <li class="road__step">
+            <span class="road__dot road__dot--launch"><svg aria-hidden="true"><use href="#i-launch"/></svg></span>
+            <p class="road__num">Étape 4</p>
+            <h3>Votre projet est en ligne</h3>
+            <p>En moins d’une semaine, nous le publions pour vous.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-          <!-- Ordinateur : coordonnées détaillées -->
-          <ul class="contact-list" role="list">
-            <li><a class="contact-list__link" href="mailto:altair_agency_dz@gmail.com"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span>altair_agency_dz@gmail.com</span></a></li>
-            <li><a class="contact-list__link" href="tel:+213776700620"><svg aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>0776700620</span></a></li>
-            <li><a class="contact-list__link" href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WhatsApp : 0776700620</span></a></li>
-            <li><a class="contact-list__link" href="https://instagram.com/altair.agency.dz" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><span>@altair.agency.dz</span></a></li>
+    <!-- 8. CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact__inner">
+        <div class="contact__text">
+          <p class="eyebrow">Contact</p>
+          <h2 class="title reveal" id="contact-title">Parlons de votre <em>projet.</em></h2>
+          <p class="contact__lead">Le plus simple&nbsp;: un message WhatsApp. Nous vous répondons pour en discuter.</p>
+          <a class="btn btn--violet btn--xl" href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Écrire sur WhatsApp<svg class="ico btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <ul class="coords" role="list">
+            <li><small>WhatsApp et téléphone</small><a href="tel:+213776700620">0776 70 06 20</a></li>
+            <li><small>Instagram</small><a href="https://instagram.com/altair.agency.dz" target="_blank" rel="noopener noreferrer">@altair.agency.dz</a></li>
+            <li><small>Gmail</small><a href="mailto:altairagencyy@gmail.com">altairagencyy@gmail.com</a></li>
           </ul>
-
-          <!-- Mobile : boutons rapides -->
-          <div class="contact-quick">
-            <a class="contact-quick__btn" href="tel:+213776700620"><svg aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Appeler</a>
-            <a class="contact-quick__btn" href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>WhatsApp</a>
-            <a class="contact-quick__btn" href="mailto:altair_agency_dz@gmail.com"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>E-mail</a>
-            <a class="contact-quick__btn" href="https://instagram.com/altair.agency.dz" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>Instagram</a>
-          </div>
-          <p class="contact-text">
-            <span>altair_agency_dz@gmail.com</span>
-            <span>0776700620 (appel et WhatsApp) · @altair.agency.dz</span>
-          </p>
         </div>
 
-        <!--
-          Formulaire relié à Formspree (formulaire mzeejwkg) : les messages arrivent par e-mail
-          dans la boîte du compte Formspree. Envoi en AJAX par main.js ; sans JavaScript,
-          le formulaire est envoyé normalement à Formspree.
-        -->
-        <form class="card contact-form" id="contact-form" action="https://formspree.io/f/mzeejwkg" method="POST" data-reveal="form">
-          <input type="hidden" name="_subject" value="Nouveau message depuis le site Altair">
-          <div class="hp" aria-hidden="true">
-            <label for="f-website">Ne pas remplir</label>
-            <input id="f-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label class="field__label" for="f-name">Votre nom</label>
-              <input class="field__control" id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="f-name-error">
-              <p class="field__error" id="f-name-error" hidden></p>
-            </div>
-            <div class="field">
-              <label class="field__label" for="f-email">E-mail</label>
-              <input class="field__control" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" aria-describedby="f-email-error">
-              <p class="field__error" id="f-email-error" hidden></p>
+        <div class="contact__side">
+          <div class="handset">
+            <div class="handset__screen">
+              <svg class="handset__wall" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M0,-55 C-6,-14 -14,-6 -55,0 C-14,6 -6,14 0,55 Z" fill="#7C3AED"/><path d="M0,-55 C6,-14 14,-6 55,0 C14,6 6,14 0,55 Z" fill="#24223A"/></svg>
+              <div class="handset__status" aria-hidden="true"><span>9:41</span><span class="handset__dots"><i></i><i></i><i></i></span></div>
+              <div class="notif" aria-hidden="true">
+                <span class="app app--wa app--xs"><svg viewBox="0 0 24 24"><use href="#g-wa"/></svg></span>
+                <p><b>Altair</b><small>maintenant</small><span>Bonjour&nbsp;! Parlez-nous de votre projet, on vous répond ici.</span></p>
+              </div>
+              <ul class="apps" role="list">
+                <li><a href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer"><span class="app app--wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-wa"/></svg><em class="app__badge">1</em></span>WhatsApp</a></li>
+                <li><a href="tel:+213776700620"><span class="app app--call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-call"/></svg></span>Appeler</a></li>
+                <li><a href="https://instagram.com/altair.agency.dz" target="_blank" rel="noopener noreferrer"><span class="app app--ig"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-ig"/></svg></span>Instagram</a></li>
+                <li><a href="mailto:altairagencyy@gmail.com"><span class="app app--mail"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-mail"/></svg></span>Gmail</a></li>
+              </ul>
+              <span class="handset__bar" aria-hidden="true"></span>
             </div>
           </div>
-
-          <div class="field">
-            <label class="field__label" for="f-service">De quoi avez-vous besoin&nbsp;?</label>
-            <select class="field__control field__control--select" id="f-service" name="service">
-              <option>Site web</option>
-              <option>Agent IA</option>
-              <option>Design</option>
-              <option>Je ne sais pas encore</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="f-message">Parlez-nous de votre projet</label>
-            <textarea class="field__control field__control--area" id="f-message" name="message" rows="4" required minlength="10" maxlength="3000" aria-describedby="f-message-error"></textarea>
-            <p class="field__error" id="f-message-error" hidden></p>
-          </div>
-
-          <div class="form-submit">
-            <button class="btn btn--primary btn--lg btn--block contact-form__submit" type="submit">
-              <span class="btn__spinner" aria-hidden="true"></span>
-              <span class="btn__label">Envoyer le message</span>
-            </button>
-            <p class="form-status" role="status" aria-live="polite"></p>
-            <p class="form-alt">Vous préférez WhatsApp&nbsp;? <a href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer">Écrivez-nous directement</a></p>
-          </div>
-        </form>
+        </div>
       </div>
     </section>
   </main>
+  <a class="fab" href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer" aria-label="Écrire à Altair sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-wa"/></svg></a>
+  <div class="skyline" aria-hidden="true"><div class="flyby"><svg viewBox="-300 -70 600 140"><use href="#envol" x="-115" y="-16" width="175" height="32" transform="translate(40 -20) scale(1.6)"/><use href="#envol" x="-115" y="-16" width="175" height="32" transform="translate(-90 -55) scale(1.05)"/><use href="#envol" x="-115" y="-16" width="175" height="32" transform="translate(-110 40) scale(0.9)"/></svg></div></div>
 
-  <!-- ============ PIED DE PAGE ============ -->
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <a class="brand brand--footer" href="#accueil" data-scroll>
-        <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#i-star-plain"/></svg>
-        <span class="brand__name">Altair</span>
-      </a>
-      <p class="site-footer__copy">© 2026 Altair · Sites web · Agents IA · Design</p>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <img src="assets/logo/altair-logo-horizontal-sombre.svg" alt="Altair" width="140" height="38" loading="lazy">
+      <p class="footer__sign">Faites briller votre entreprise.</p>
+      <div class="footer__legal">
+        <p>© 2026 Altair · Agence digitale</p>
+        <p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+      </div>
     </div>
   </footer>
-
-  <!-- Bouton WhatsApp flottant (apparaît après le hero, se cache sur la section contact) -->
-  <a class="wa-float" href="https://wa.me/213776700620?text=Bonjour%20Altair%2C%20j%E2%80%99aimerais%20parler%20de%20mon%20projet." target="_blank" rel="noopener noreferrer" aria-label="Écrire à Altair sur WhatsApp (nouvel onglet)">
-    <svg aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>
-    <span class="wa-float__label" aria-hidden="true">WhatsApp</span>
-  </a>
 </body>
 </html>
