@@ -404,21 +404,64 @@ em { font-style: normal; color: var(--violet); }
 /* ---------- 5. Réalisations (à venir) ---------- */
 .work { padding: var(--section) 0; background: var(--blanc); }
 .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.slot {
-  position: relative; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: space-between;
-  padding: 24px; border-radius: var(--rayon-l); border: 1.5px dashed rgba(11, 11, 18, 0.22); background: var(--brume); overflow: hidden;
+/* Réalisations : des dossiers qui s'entrouvrent */
+.folder { position: relative; aspect-ratio: 5 / 4.4; perspective: 1100px; --back: #CBB9F8; --front-a: #F1ECFF; --front-b: #E0D5FC; --ink: var(--nuit); }
+.folder__hit { position: absolute; inset: 0; z-index: 4; border: 0; background: none; cursor: pointer; border-radius: 18px; }
+.folder__hit:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
+.folder__back { position: absolute; inset: 22px 0 0 0; border-radius: 4px 20px 20px 20px; background: var(--back); }
+.folder__back::before { content: ""; position: absolute; left: 0; top: -22px; width: 44%; height: 30px; border-radius: 14px 14px 0 0; background: inherit; clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%); }
+.folder__papers { position: absolute; left: 8%; right: 8%; top: 16%; bottom: 8%; }
+.paper {
+  position: absolute; inset: 0; border-radius: 12px; background: var(--blanc); box-shadow: 0 2px 10px rgba(76, 29, 149, 0.12);
+  transform-origin: 50% 100%; transition: transform 800ms var(--ease-out);
+}
+/* une page de site en filigrane : barre, titre, lignes */
+.paper::before { content: ""; position: absolute; left: 10%; right: 10%; top: 9%; height: 7%; border-radius: 4px; background: linear-gradient(90deg, var(--violet) 0 18%, transparent 18% 70%, var(--brume) 70%); }
+.paper::after { content: ""; position: absolute; left: 10%; right: 30%; top: 24%; height: 34%; background: repeating-linear-gradient(180deg, var(--brume) 0 10%, transparent 10% 24%); border-radius: 3px; }
+.paper:nth-child(1) { transform: rotate(-5deg) translateY(4%); background: #F7F4FF; }
+.paper:nth-child(2) { transform: rotate(4deg) translateY(4%); background: #FBFAFF; }
+.paper:nth-child(3) { transform: translateY(6%); }
+.folder__front {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 74%; z-index: 2;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 22px 24px;
+  border-radius: 20px; background: linear-gradient(180deg, var(--front-a), var(--front-b)); color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 14px 30px rgba(76, 29, 149, 0.14);
+  transform-origin: 50% 100%; transition: transform 800ms var(--ease-out);
 }
 .slot__num { font-size: 14px; font-weight: 600; color: var(--violet); }
-.slot__label { font-size: 20px; font-weight: 600; color: var(--encre-discrete); }
-.slot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.7) 50%, transparent 65%); transform: translateX(-100%); }
-@media (prefers-reduced-motion: no-preference) { .slot::after { animation: sheen 3.2s ease-in-out infinite; } .slot:nth-child(2)::after { animation-delay: 0.4s; } }
-@keyframes sheen { 60%, 100% { transform: translateX(100%); } }
-.slot--cta { border: 0; background: var(--nuit); color: var(--blanc); justify-content: flex-end; gap: 20px; }
-.slot--cta::after { content: none; }
-.slot--cta p { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
-.slot--cta .btn { align-self: flex-start; }
-@media (max-width: 860px) { .slots { grid-template-columns: 1fr 1fr; } .slot--cta { grid-column: 1 / -1; aspect-ratio: auto; min-height: 220px; } }
-@media (max-width: 520px) { .slots { grid-template-columns: 1fr; } .slot { aspect-ratio: 16 / 9; } }
+.folder__foot { display: flex; flex-direction: column; gap: 4px; }
+.folder .slot__label { color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+.folder small { font-size: 13px; color: var(--encre-discrete); }
+/* état ouvert : le rabat bascule, les feuilles montent et s'écartent */
+.folder.is-open .folder__front { transform: rotateX(-32deg); }
+.folder.is-open .paper:nth-child(1) { transform: rotate(-11deg) translate(-8%, -16%); }
+.folder.is-open .paper:nth-child(2) { transform: rotate(8deg) translate(8%, -20%); }
+.folder.is-open .paper:nth-child(3) { transform: translateY(-26%); }
+@media (hover: hover) and (pointer: fine) {
+  .folder:hover .folder__front { transform: rotateX(-32deg); }
+  .folder:hover .paper:nth-child(1) { transform: rotate(-11deg) translate(-8%, -16%); }
+  .folder:hover .paper:nth-child(2) { transform: rotate(8deg) translate(8%, -20%); }
+  .folder:hover .paper:nth-child(3) { transform: translateY(-26%); }
+}
+/* à l'arrivée : chaque dossier s'entrouvre puis se referme, l'un après l'autre */
+@media (prefers-reduced-motion: no-preference) {
+  .js .folder { opacity: 0; transform: translateY(30px); transition: opacity 600ms var(--ease-out), transform 800ms var(--ease-out); transition-delay: calc(var(--i) * 120ms); }
+  .js .folder.is-in { opacity: 1; transform: none; }
+  .js .folder.is-in .folder__front { animation: folder-flap 1.6s var(--ease-in-out) calc(400ms + var(--i) * 220ms) both; }
+  .js .folder.is-in .paper:nth-child(3) { animation: folder-paper 1.6s var(--ease-in-out) calc(400ms + var(--i) * 220ms) both; }
+}
+@keyframes folder-flap { 0%, 100% { transform: none; } 45%, 60% { transform: rotateX(-30deg); } }
+@keyframes folder-paper { 0%, 100% { transform: translateY(6%); } 45%, 60% { transform: translateY(-24%); } }
+.folder.is-open .folder__front, .folder.is-open .paper { animation: none !important; }
+/* le dossier « le vôtre » : sombre, avec une feuille violette prête */
+.folder--cta { --back: var(--violet-fonce); --front-a: #1C1930; --front-b: var(--nuit); --ink: var(--blanc); }
+.folder--cta .folder__front { justify-content: flex-end; gap: 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 30px rgba(11, 11, 18, 0.25); }
+.folder--cta p { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.folder--cta .btn { align-self: flex-start; position: relative; z-index: 5; }
+.paper--new { display: grid; place-items: start end; padding: 10%; background: var(--violet) !important; color: var(--blanc); }
+.paper--new::before, .paper--new::after { content: none; }
+.paper--new .ico { width: 22px; height: 22px; transform: rotate(-45deg); }
+@media (max-width: 860px) { .slots { grid-template-columns: 1fr 1fr; } .folder--cta { grid-column: 1 / -1; aspect-ratio: 16 / 8; } }
 
 /* ---------- 6. Points forts ---------- */
 .perks { padding: var(--section) 0; }
@@ -604,6 +647,31 @@ em { font-style: normal; color: var(--violet); }
 }
 @media (max-width: 520px) { .halves { grid-template-columns: 1fr; } }
 
+/* Contact sur téléphone */
+.reach, .reach__line { display: none; }
+.reach { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; margin-top: 8px; }
+.reach a { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 6px 14px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); color: var(--blanc); font-size: 13px; font-weight: 500; text-decoration: none; transition: transform 200ms var(--ease-out), background 200ms ease; }
+.reach a:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.1); }
+.reach .app { width: 52px; height: 52px; border-radius: 16px; }
+.reach .app svg { width: 30px; height: 30px; }
+.reach__wa { grid-column: 1 / -1; }
+.reach__wa a { flex-direction: row; gap: 14px; padding: 16px 18px; border: 0; background: linear-gradient(135deg, var(--violet), var(--violet-fonce)); box-shadow: 0 14px 34px rgba(124, 58, 237, 0.4); text-align: left; }
+.reach__wa .app { background: rgba(255, 255, 255, 0.16); }
+.reach__txt { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.reach__txt b { font-size: 18px; font-weight: 600; }
+.reach__txt small { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--lavande); }
+.reach__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blanc); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); }
+.reach__wa .ico { width: 22px; height: 22px; }
+.reach__line { flex-wrap: wrap; justify-content: center; gap: 6px 10px; width: 100%; font-size: 13px; color: var(--s-discrete); }
+.reach__line a { color: var(--s-douce); text-decoration: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .reach__dot { animation: dot-ping 1.8s ease-out infinite; }
+  .js .reach li { opacity: 0; transform: translateY(18px) scale(0.96); transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out); }
+  .js .reach.is-in li { opacity: 1; transform: none; }
+  .js .reach.is-in li:nth-child(2) { transition-delay: 120ms; } .js .reach.is-in li:nth-child(3) { transition-delay: 200ms; } .js .reach.is-in li:nth-child(4) { transition-delay: 280ms; }
+}
+@keyframes dot-ping { 70%, 100% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); } }
+
 /* ---------- Version téléphone : plus compacte, plus « appli » ---------- */
 .perks__row { display: contents; }
 .fab { display: none; }
@@ -664,7 +732,8 @@ em { font-style: normal; color: var(--violet); }
     margin: 0 calc(-1 * var(--gouttiere)); padding: 4px var(--gouttiere) 12px; scroll-padding-inline: var(--gouttiere);
   }
   .slots::-webkit-scrollbar, .perks__row::-webkit-scrollbar { display: none; }
-  .slot, .slot--cta { flex: 0 0 72%; aspect-ratio: 4 / 5; min-height: 0; scroll-snap-align: start; }
+  .slots { padding-top: 40px; margin-top: -26px; }
+  .folder, .folder--cta { flex: 0 0 78%; aspect-ratio: 5 / 5.2; scroll-snap-align: start; }
   .perks__grid { display: flex; flex-direction: column; gap: 14px; }
   .perks__row .perk { flex: 0 0 76%; scroll-snap-align: start; }
   .perk--big { padding: 26px; }
@@ -673,9 +742,12 @@ em { font-style: normal; color: var(--violet); }
   /* Process */
   .road { gap: 30px; }
 
-  /* Contact */
-  .handset { width: min(262px, 72vw); }
-  .coords a { font-size: 16px; }
+  /* Contact : des tuiles d'appli, simples à toucher */
+  .contact__inner { gap: 0; }
+  .contact__text { gap: 20px; }
+  .contact__text .btn--xl, .contact .coords, .contact__side { display: none; }
+  .reach { display: grid; }
+  .reach__line { display: flex; }
 }
 
 /* ---------- Mouvement réduit ---------- */

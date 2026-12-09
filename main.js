@@ -48,7 +48,7 @@
       if (en.isIntersecting) { en.target.classList.add('is-in'); onceIO.unobserve(en.target); }
     });
   }, { rootMargin: '0px 0px -12% 0px' });
-  $$('.reveal, .art, .week, .voice, .handset').forEach(function (el) { onceIO.observe(el); });
+  $$('.reveal, .art, .week, .voice, .handset, .folder, .reach').forEach(function (el) { onceIO.observe(el); });
 
   /* Mot qui change : entreprise / projet / événement */
   var words = $$('.rotator__word');
@@ -98,7 +98,7 @@
     var heroEl = $('#accueil');
     var darkAt = function (y) {
       var el = document.elementFromPoint(window.innerWidth / 2, y);
-      return !!(el && el.closest('.about__panel, .contact, .footer, .card--dark, .card--violet, .slot--cta, .perk--big, .flow__item'));
+      return !!(el && el.closest('.about__panel, .contact, .footer, .card--dark, .card--violet, .folder--cta, .perk--big, .flow__item'));
     };
     var launch = function () {
       var heroBottom = heroEl.getBoundingClientRect().bottom;
@@ -154,6 +154,19 @@
     var atContact = contactEl.getBoundingClientRect().top < vh * 0.85;
     fab.classList.toggle('is-on', pastHero && !atContact && !menu.classList.contains('is-open'));
   };
+
+  /* Dossiers des réalisations : un toucher ouvre ou referme */
+  $$('.folder__hit').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.parentElement;
+      var open = !f.classList.contains('is-open');
+      $$('.folder__hit').forEach(function (b) {
+        var isThis = b === btn && open;
+        b.parentElement.classList.toggle('is-open', isThis);
+        b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^(Ouvrir|Fermer)/, isThis ? 'Fermer' : 'Ouvrir'));
+      });
+    });
+  });
 
   /* Boutons son : un seul son à la fois */
   var soundBtns = $$('.sound-btn');
