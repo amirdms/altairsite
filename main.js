@@ -48,7 +48,7 @@
       if (en.isIntersecting) { en.target.classList.add('is-in'); onceIO.unobserve(en.target); }
     });
   }, { rootMargin: '0px 0px -12% 0px' });
-  $$('.reveal, .art, .week, .voice, .handset, .folder, .reach').forEach(function (el) { onceIO.observe(el); });
+  $$('.reveal, .art, .week, .voice, .folder').forEach(function (el) { onceIO.observe(el); });
 
   /* Mot qui change : entreprise / projet / événement */
   var words = $$('.rotator__word');
@@ -64,24 +64,6 @@
       cur.classList.add('is-out');
       nxt.classList.add('is-on');
     }, 2600);
-  }
-
-  /* L'étoile 3D s'incline vers la souris */
-  var hero = $('#accueil');
-  var sky = $('.sky');
-  var orbTilt = $('.orb__tilt');
-  if (motionOK && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    hero.addEventListener('pointermove', function (e) {
-      var r = sky.getBoundingClientRect();
-      var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width));
-      var dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / r.height));
-      orbTilt.style.setProperty('--ry', (dx * 22).toFixed(1) + 'deg');
-      orbTilt.style.setProperty('--rx', (-dy * 16).toFixed(1) + 'deg');
-    });
-    hero.addEventListener('pointerleave', function () {
-      orbTilt.style.setProperty('--ry', '0deg');
-      orbTilt.style.setProperty('--rx', '0deg');
-    });
   }
 
   /* Vidéos des services : elles tournent seulement quand on les voit */
@@ -154,6 +136,36 @@
     var atContact = contactEl.getBoundingClientRect().top < vh * 0.85;
     fab.classList.toggle('is-on', pastHero && !atContact && !menu.classList.contains('is-open'));
   };
+
+  /* Citation du contact : les mots s'allument un par un pendant qu'on descend */
+  var quote = $('.quote');
+  if (quote && motionOK) {
+    var wrapWords = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement('span'); w.className = 'w'; w.textContent = part; frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { wrapWords(n); }
+      });
+    };
+    wrapWords($('.quote blockquote p'));
+    var qWords = $$('.quote .w');
+    quote.classList.add('quote--live');
+    var lightQuote = function () {
+      var r = quote.getBoundingClientRect(), vh = window.innerHeight;
+      var p = (vh * 0.9 - r.top) / (r.height + vh * 0.35);
+      var lit = Math.round(Math.max(0, Math.min(1, p)) * qWords.length);
+      qWords.forEach(function (w, i) { w.classList.toggle('is-lit', i < lit); });
+    };
+    window.addEventListener('scroll', lightQuote, { passive: true });
+    window.addEventListener('resize', lightQuote);
+    lightQuote();
+  }
 
   /* Dossiers des réalisations : un toucher ouvre ou referme */
   $$('.folder__hit').forEach(function (btn) {
