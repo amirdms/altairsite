@@ -80,7 +80,7 @@
     var heroEl = $('#accueil');
     var darkAt = function (y) {
       var el = document.elementFromPoint(window.innerWidth / 2, y);
-      return !!(el && el.closest('.about__panel, .contact, .footer, .card--dark, .card--violet, .folder--cta, .perk--big, .flow__item'));
+      return !!(el && el.closest('.hero__panel, .about__panel, .contact, .footer, .card--dark, .card--violet, .folder--cta, .perk--big, .flow__item'));
     };
     var launch = function () {
       var heroBottom = heroEl.getBoundingClientRect().bottom;
@@ -113,7 +113,7 @@
     var glow = cur.firstChild;
     var mx = -999, my = -999, gx = mx, gy = my, curRaf = 0;
     var moveCursor = function () {
-      gx += (mx - gx) * 0.08; gy += (my - gy) * 0.08;
+      gx += (mx - gx) * 0.22; gy += (my - gy) * 0.22;
       glow.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)';
       curRaf = (Math.abs(mx - gx) + Math.abs(my - gy) > 0.5) ? requestAnimationFrame(moveCursor) : 0;
     };
@@ -137,34 +137,94 @@
     fab.classList.toggle('is-on', pastHero && !atContact && !menu.classList.contains('is-open'));
   };
 
-  /* Citation du contact : les mots s'allument un par un pendant qu'on descend */
-  var quote = $('.quote');
-  if (quote && motionOK) {
-    var wrapWords = function (node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            var w = document.createElement('span'); w.className = 'w'; w.textContent = part; frag.appendChild(w);
-          });
-          node.replaceChild(frag, n);
-        } else if (n.nodeType === 1) { wrapWords(n); }
+  /* Accueil : un ciel d'étoiles qui s'allument autour du doigt ou de la souris */
+  var skyCv = $('.hero__stars');
+  if (skyCv && skyCv.getContext) {
+    var cx = skyCv.getContext('2d');
+    var panel = $('.hero__panel');
+    var dots = [], cw = 0, ch = 0, dpr = 1;
+    var ptr = { x: -999, y: -999, on: false };
+    var skyOn = true, rafId = 0;
+    var seed = function () {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = panel.clientWidth; ch = panel.clientHeight;
+      skyCv.width = cw * dpr; skyCv.height = ch * dpr;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(240, Math.round(cw * ch / 5200));
+      dots = [];
+      for (var i = 0; i < n; i++) {
+        dots.push({ x: Math.random() * cw, y: Math.random() * ch, r: 0.4 + Math.random() * 1.1, a: 0.15 + Math.random() * 0.55, ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 1.4 });
+      }
+    };
+    var paint = function (t) {
+      cx.clearRect(0, 0, cw, ch);
+      var near = [];
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        var tw = motionOK ? Math.sin(t / 1000 * d.sp + d.ph) * 0.22 : 0;
+        var boost = 0;
+        if (ptr.on) {
+          var dist = Math.hypot(d.x - ptr.x, d.y - ptr.y);
+          boost = Math.max(0, 1 - dist / 170);
+          if (boost > 0.25) near.push(d);
+        }
+        var al = Math.min(1, Math.max(0.05, d.a + tw + boost * 0.9));
+        cx.globalAlpha = al;
+        cx.fillStyle = boost > 0.2 ? '#C4B5FD' : '#FFFFFF';
+        cx.beginPath(); cx.arc(d.x, d.y, d.r * (1 + boost * 1.6), 0, 6.283); cx.fill();
+      }
+      /* les étoiles proches du doigt se relient : une constellation se forme */
+      cx.strokeStyle = '#C4B5FD'; cx.lineWidth = 0.8;
+      for (var a = 0; a < near.length; a++) {
+        for (var b = a + 1; b < near.length; b++) {
+          var dd = Math.hypot(near[a].x - near[b].x, near[a].y - near[b].y);
+          if (dd < 95) { cx.globalAlpha = (1 - dd / 95) * 0.5; cx.beginPath(); cx.moveTo(near[a].x, near[a].y); cx.lineTo(near[b].x, near[b].y); cx.stroke(); }
+        }
+      }
+      cx.globalAlpha = 1;
+    };
+    var loop = function (t) { paint(t); if (skyOn) rafId = requestAnimationFrame(loop); };
+    seed();
+    if (motionOK) {
+      new IntersectionObserver(function (en) {
+        skyOn = en[0].isIntersecting;
+        cancelAnimationFrame(rafId);
+        if (skyOn) rafId = requestAnimationFrame(loop);
+      }).observe(panel);
+      panel.addEventListener('pointermove', function (e) {
+        var r = panel.getBoundingClientRect();
+        ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.on = true;
       });
-    };
-    wrapWords($('.quote blockquote p'));
-    var qWords = $$('.quote .w');
-    quote.classList.add('quote--live');
-    var lightQuote = function () {
-      var r = quote.getBoundingClientRect(), vh = window.innerHeight;
-      var p = (vh * 0.9 - r.top) / (r.height + vh * 0.35);
-      var lit = Math.round(Math.max(0, Math.min(1, p)) * qWords.length);
-      qWords.forEach(function (w, i) { w.classList.toggle('is-lit', i < lit); });
-    };
-    window.addEventListener('scroll', lightQuote, { passive: true });
-    window.addEventListener('resize', lightQuote);
-    lightQuote();
+      panel.addEventListener('pointerleave', function () { ptr.on = false; });
+      panel.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') ptr.on = false; });
+    } else {
+      paint(0);
+    }
+    var skyResize = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(skyResize);
+      skyResize = setTimeout(function () { seed(); if (!motionOK) paint(0); }, 150);
+    });
+  }
+
+  /* Contact : le message s'écrit tout seul quand on arrive */
+  var composer = $('.composer');
+  if (composer && motionOK) {
+    var cText = $('.composer__text');
+    var full = cText.textContent;
+    new IntersectionObserver(function (en, obs) {
+      if (!en[0].isIntersecting) return;
+      obs.disconnect();
+      cText.textContent = '';
+      var k = 0;
+      var tick = function () {
+        k++;
+        cText.textContent = full.slice(0, k);
+        if (k < full.length) setTimeout(tick, full[k - 1] === ',' ? 260 : 38 + Math.random() * 40);
+        else setTimeout(function () { composer.classList.add('is-sent'); }, 300);
+      };
+      setTimeout(tick, 350);
+    }, { threshold: 0.5 }).observe(composer);
   }
 
   /* Dossiers des réalisations : un toucher ouvre ou referme */
@@ -307,13 +367,15 @@
 
   /* Process : la ligne se remplit et chaque étape s'allume */
   var road = $('#road');
+  var proc = $('#process');
   var fill = $('#road-fill');
   var steps = $$('.road__step', road);
   var vertical = window.matchMedia('(max-width: 860px)');
   var updateRoad = function () {
     var r = road.getBoundingClientRect();
     var vh = window.innerHeight;
-    var p = !motionOK ? 1 : vertical.matches ? clamp((vh * 0.65 - r.top) / r.height) : clamp((vh * 0.85 - r.top) / (vh * 0.5));
+    var pr = proc.getBoundingClientRect();
+    var p = !motionOK ? 1 : vertical.matches ? clamp((vh * 0.55 - r.top) / r.height) : clamp((-pr.top + vh * 0.1) / Math.max(1, pr.height - vh * 1.1));
     fill.style.setProperty('--p', p.toFixed(3));
     steps.forEach(function (s, i) {
       var at = vertical.matches ? (s.offsetTop) / r.height : i / (steps.length - 1);
