@@ -14,7 +14,7 @@ vercel.json            réglages d'hébergement Vercel (cache, sécurité)
 assets/
   fonts/               police Sora (licence OFL)
   logo/                logos de la charte (clair pour fond clair, sombre pour fond nuit)
-  video/               vidéo de l'équipe (À propos) et vidéos d'Altair (carrousel)
+  video/               vidéo de l’équipe (À propos) et vidéos du carrousel Video editing
   img/                 images d'attente des vidéos, image de partage (og-altair.jpg)
 ```
 
@@ -22,7 +22,7 @@ Aucune bibliothèque externe : tout tient dans `main.js`. L'ancienne version du 
 
 ## Ajouter une vidéo
 
-Dans `index.html`, section « NOS VIDÉOS », copiez un bloc `<article class="flow__item" …>` et changez `data-title`, `data-type`, la vidéo (`src`) et son image (`poster`). Vidéo conseillée : verticale 9:16, 540 × 960, moins de 3 Mo.
+Dans `index.html`, section « VIDEO EDITING », copiez un bloc `<article class="flow__item" …>` et changez `data-title`, `data-type`, la vidéo (`src`) et son image (`poster`). Vidéo conseillée : verticale 9:16, 720 × 1280, MP4 H.264 (moins de 8 Mo).
 
 ## Ajouter une réalisation
 
