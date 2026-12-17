@@ -50,7 +50,7 @@ Une fois l'adresse définitive connue, dans `index.html` :
 
 ## Contact
 
-Le site n'a plus de formulaire : tout passe par WhatsApp (0776700620, lien `https://wa.me/213776700620` avec un message pré-rempli). La section Contact affiche aussi le téléphone, Instagram (@altair.agency.dz) et Gmail (altairagencyy@gmail.com).
+Le site n'a plus de formulaire : tout passe par WhatsApp (0776700620, lien `https://wa.me/213776700620` avec un message pré-rempli). La section Contact affiche aussi le téléphone, Instagram (@altair.agency_) et Gmail (altairagencyy@gmail.com).
 
 ## Animations
 
